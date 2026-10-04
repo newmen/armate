@@ -816,177 +816,177 @@ Rel_Triggering(bin37, bpc22)
   "{:types 45, :elements {:total 40, :groups {:subject 9, :behavior 22, nil 1, :object 4, :composite 4}, :inside {:strategy-resource 1, :business-process 14, :business-function 2, :grouping 1, :business-collaboration 1, :business-object 4, :business-actor 8, :business-interaction 6, :location 3}, :layer {:business 35, :strategy 1, :location 3, :grouping 1}}, :relations {:original {:total 72, :groups {:structural 37, :dependency 20, :dynamic 12, :other 3}, :inside {:access_r 7, :flow 7, :access_w 7, :triggering 5, :specialization 3, :association 6, :assignment 23, :aggregation 9, :composition 4, :realization 1}}, :nesting {:total 0, :groups {}, :inside {}}, :certain {:total 100, :groups {:dependency 42, :dynamic 29, :structural 29}, :inside {:association 18, :flow 25, :assignment 26, :access_w 13, :access_r 11, :triggering 4, :aggregation 3}}, :potential {:total 0, :groups {}, :inside {}}}, :lints 0}")
 
 (def ^:private EXP-DERIVED
-  "Играет в шахматы(access_w) -> Наличные
-Играет в шахматы(access_r) -> Наличные
-Получает зарплату(flow) -> Волк
-Покупает пойло(flow) -> Волк
-Волк(assignment) -> Выигрывает
-Волк(flow) -> Бухает
-Волк(access_r) -> Наличные
-Волк(access_w) -> Наличные
-Волк(triggering) -> Получает зарплату
-Волк(assignment) -> Проигрывает
-Волк(flow) -> Покупает пойло
-Волк(assignment) -> Телепортирует")
+  "Играет в шахматы --access_w--> Наличные
+Играет в шахматы --access_r--> Наличные
+Получает зарплату --flow--> Волк
+Покупает пойло --flow--> Волк
+Волк --assignment--> Выигрывает
+Волк --flow--> Бухает
+Волк --access_r--> Наличные
+Волк --access_w--> Наличные
+Волк --triggering--> Получает зарплату
+Волк --assignment--> Проигрывает
+Волк --flow--> Покупает пойло
+Волк --assignment--> Телепортирует")
 
 (def ^:private EXP-DER-EMPTY
   "No derived relations between Деньги and Пойло")
 
 (def ^:private EXP-DER-D1
-  "Получает зарплату(flow) -> Волк
-Покупает пойло(flow) -> Волк
-Волк(assignment) -> Выигрывает
-Волк(flow) -> Бухает
-Волк(access_r) -> Наличные
-Волк(access_w) -> Наличные
-Волк(triggering) -> Получает зарплату
-Волк(association) -> Магазин
-Волк(flow) -> Покупает пойло
-Волк(access_r) -> Пойло
-Волк(access_w) -> Пойло
-Волк(assignment) -> Телепортирует")
+  "Получает зарплату --flow--> Волк
+Покупает пойло --flow--> Волк
+Волк --assignment--> Выигрывает
+Волк --flow--> Бухает
+Волк --access_r--> Наличные
+Волк --access_w--> Наличные
+Волк --triggering--> Получает зарплату
+Волк --association--> Магазин
+Волк --flow--> Покупает пойло
+Волк --access_r--> Пойло
+Волк --access_w--> Пойло
+Волк --assignment--> Телепортирует")
 
 (def ^:private EXP-DER-D3
-  "Продавец пойла(triggering) -> Покупает пойло
-Получает зарплату(flow) -> Волк
-Покупает пойло(flow) -> Волк
-Волк(assignment) -> Выигрывает
-Волк(flow) -> Бухает
-Волк(access_r) -> Наличные
-Волк(access_w) -> Наличные
-Волк(association) -> Пространство
-Волк(triggering) -> Получает зарплату
-Волк(association) -> Магазин
-Волк(assignment) -> Проигрывает
-Волк(flow) -> Покупает пойло
-Волк(access_r) -> Пойло
-Волк(access_w) -> Пойло
-Волк(assignment) -> Телепортирует")
+  "Продавец пойла --triggering--> Покупает пойло
+Получает зарплату --flow--> Волк
+Покупает пойло --flow--> Волк
+Волк --assignment--> Выигрывает
+Волк --flow--> Бухает
+Волк --access_r--> Наличные
+Волк --access_w--> Наличные
+Волк --association--> Пространство
+Волк --triggering--> Получает зарплату
+Волк --association--> Магазин
+Волк --assignment--> Проигрывает
+Волк --flow--> Покупает пойло
+Волк --access_r--> Пойло
+Волк --access_w--> Пойло
+Волк --assignment--> Телепортирует")
 
 (def ^:private EXP-SP
-  "Производитель пойла -(assignment)-> Варит пойло -(access_w)-> Пойло <-(access_r)- Бухает <-(assignment)- Волк")
+  "Производитель пойла --assignment--> Варит пойло --access_w--> Пойло <--access_r-- Бухает <--assignment-- Волк")
 
 (def ^:private EXP-SPD
-  "Волк -(assignment)-> Бухает")
+  "Волк --assignment--> Бухает")
 
 (def ^:private EXP-AP
-  "Производитель пойла -(assignment)-> Варит пойло -(access_w)-> Пойло <-(access_r)- Бухает <-(assignment)- Волк
+  "Производитель пойла --assignment--> Варит пойло --access_w--> Пойло <--access_r-- Бухает <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Варит пойло -(access_w)-> Пойло <-(access_w)- Покупает пойло <-(assignment)- Волк
+Производитель пойла --assignment--> Варит пойло --access_w--> Пойло <--access_w-- Покупает пойло <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Отгружает на склад -(access_r)-> Пойло <-(access_r)- Бухает <-(assignment)- Волк
+Производитель пойла --assignment--> Отгружает на склад --access_r--> Пойло <--access_r-- Бухает <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Отгружает на склад -(access_r)-> Пойло <-(access_w)- Покупает пойло <-(assignment)- Волк
+Производитель пойла --assignment--> Отгружает на склад --access_r--> Пойло <--access_w-- Покупает пойло <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Варит пойло -(access_w)-> Пойло <-(access_r)- Бухает <-(flow)- Покупает пойло <-(assignment)- Волк
+Производитель пойла --assignment--> Варит пойло --access_w--> Пойло <--access_r-- Бухает <--flow-- Покупает пойло <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Варит пойло -(access_w)-> Пойло <-(access_w)- Покупает пойло -(flow)-> Бухает <-(assignment)- Волк
+Производитель пойла --assignment--> Варит пойло --access_w--> Пойло <--access_w-- Покупает пойло --flow--> Бухает <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Варит пойло -(access_w)-> Пойло <-(access_w)- Покупает пойло <-(flow)- Получает зарплату <-(assignment)- Волк
+Производитель пойла --assignment--> Варит пойло --access_w--> Пойло <--access_w-- Покупает пойло <--flow-- Получает зарплату <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Варит пойло -(access_w)-> Пойло <-(access_w)- Продаёт пойло -(triggering)-> Покупает пойло <-(assignment)- Волк
+Производитель пойла --assignment--> Варит пойло --access_w--> Пойло <--access_w-- Продаёт пойло --triggering--> Покупает пойло <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Варит пойло -(flow)-> Отгружает на склад -(access_r)-> Пойло <-(access_r)- Бухает <-(assignment)- Волк
+Производитель пойла --assignment--> Варит пойло --flow--> Отгружает на склад --access_r--> Пойло <--access_r-- Бухает <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Варит пойло -(flow)-> Отгружает на склад -(access_r)-> Пойло <-(access_w)- Покупает пойло <-(assignment)- Волк
+Производитель пойла --assignment--> Варит пойло --flow--> Отгружает на склад --access_r--> Пойло <--access_w-- Покупает пойло <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Оплачивает партию -(association)-> Деньги <-(realization)- Наличные <-(access_w)- Выигрывает <-(assignment)- Волк
+Производитель пойла --assignment--> Оплачивает партию --association--> Деньги <--realization-- Наличные <--access_w-- Выигрывает <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Оплачивает партию -(association)-> Деньги <-(realization)- Наличные <-(access_w)- Получает зарплату <-(assignment)- Волк
+Производитель пойла --assignment--> Оплачивает партию --association--> Деньги <--realization-- Наличные <--access_w-- Получает зарплату <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Оплачивает партию -(association)-> Деньги <-(realization)- Наличные <-(access_r)- Покупает пойло <-(assignment)- Волк
+Производитель пойла --assignment--> Оплачивает партию --association--> Деньги <--realization-- Наличные <--access_r-- Покупает пойло <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Оплачивает партию <-(composition)- Забирает со склада -(flow)-> Продаёт пойло -(triggering)-> Покупает пойло <-(assignment)- Волк
+Производитель пойла --assignment--> Оплачивает партию <--composition-- Забирает со склада --flow--> Продаёт пойло --triggering--> Покупает пойло <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Отгружает на склад -(flow)-> Забирает со склада -(flow)-> Продаёт пойло -(triggering)-> Покупает пойло <-(assignment)- Волк
+Производитель пойла --assignment--> Отгружает на склад --flow--> Забирает со склада --flow--> Продаёт пойло --triggering--> Покупает пойло <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Отгружает на склад -(access_r)-> Пойло <-(access_r)- Бухает <-(flow)- Покупает пойло <-(assignment)- Волк
+Производитель пойла --assignment--> Отгружает на склад --access_r--> Пойло <--access_r-- Бухает <--flow-- Покупает пойло <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Отгружает на склад -(access_r)-> Пойло <-(access_w)- Покупает пойло -(flow)-> Бухает <-(assignment)- Волк
+Производитель пойла --assignment--> Отгружает на склад --access_r--> Пойло <--access_w-- Покупает пойло --flow--> Бухает <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Отгружает на склад -(access_r)-> Пойло <-(access_w)- Покупает пойло <-(flow)- Получает зарплату <-(assignment)- Волк
+Производитель пойла --assignment--> Отгружает на склад --access_r--> Пойло <--access_w-- Покупает пойло <--flow-- Получает зарплату <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Отгружает на склад -(access_r)-> Пойло <-(access_w)- Продаёт пойло -(triggering)-> Покупает пойло <-(assignment)- Волк
+Производитель пойла --assignment--> Отгружает на склад --access_r--> Пойло <--access_w-- Продаёт пойло --triggering--> Покупает пойло <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Отгружает на склад <-(flow)- Варит пойло -(access_w)-> Пойло <-(access_r)- Бухает <-(assignment)- Волк
+Производитель пойла --assignment--> Отгружает на склад <--flow-- Варит пойло --access_w--> Пойло <--access_r-- Бухает <--assignment-- Волк
 
-Производитель пойла -(assignment)-> Отгружает на склад <-(flow)- Варит пойло -(access_w)-> Пойло <-(access_w)- Покупает пойло <-(assignment)- Волк")
+Производитель пойла --assignment--> Отгружает на склад <--flow-- Варит пойло --access_w--> Пойло <--access_w-- Покупает пойло <--assignment-- Волк")
 
 (def ^:private EXP-APD
-  "Волк -(assignment)-> Бухает
+  "Волк --assignment--> Бухает
 
-Волк -(assignment)-> Покупает пойло -(flow)-> Бухает
+Волк --assignment--> Покупает пойло --flow--> Бухает
 
-Волк -(assignment)-> Получает зарплату -(flow)-> Покупает пойло -(flow)-> Бухает
+Волк --assignment--> Получает зарплату --flow--> Покупает пойло --flow--> Бухает
 
-Волк -(assignment)-> Ходит на работу -(triggering)-> Получает зарплату -(flow)-> Покупает пойло -(flow)-> Бухает")
+Волк --assignment--> Ходит на работу --triggering--> Получает зарплату --flow--> Покупает пойло --flow--> Бухает")
 
 (def ^:private EXP-AP-WOLF-BUY
-  "Волк -(assignment)-> Покупает пойло
+  "Волк --assignment--> Покупает пойло
 
-Волк -(assignment)-> Получает зарплату -(flow)-> Покупает пойло
+Волк --assignment--> Получает зарплату --flow--> Покупает пойло
 
-Волк -(assignment)-> Бухает <-(flow)- Покупает пойло
+Волк --assignment--> Бухает <--flow-- Покупает пойло
 
-Волк -(assignment)-> Выигрывает -(access_w)-> Наличные <-(access_r)- Покупает пойло
+Волк --assignment--> Выигрывает --access_w--> Наличные <--access_r-- Покупает пойло
 
-Волк -(assignment)-> Получает зарплату -(access_w)-> Наличные <-(access_r)- Покупает пойло
+Волк --assignment--> Получает зарплату --access_w--> Наличные <--access_r-- Покупает пойло
 
-Волк -(assignment)-> Бухает -(access_r)-> Пойло <-(access_w)- Покупает пойло
+Волк --assignment--> Бухает --access_r--> Пойло <--access_w-- Покупает пойло
 
-Волк -(assignment)-> Ходит на работу -(triggering)-> Получает зарплату -(flow)-> Покупает пойло
+Волк --assignment--> Ходит на работу --triggering--> Получает зарплату --flow--> Покупает пойло
 
-Волк -(assignment)-> Выигрывает -(access_w)-> Наличные <-(access_w)- Получает зарплату -(flow)-> Покупает пойло
+Волк --assignment--> Выигрывает --access_w--> Наличные <--access_w-- Получает зарплату --flow--> Покупает пойло
 
-Волк -(assignment)-> Выигрывает -(access_w)-> Наличные <-(access_r)- Продаёт пойло -(triggering)-> Покупает пойло
+Волк --assignment--> Выигрывает --access_w--> Наличные <--access_r-- Продаёт пойло --triggering--> Покупает пойло
 
-Волк -(assignment)-> Телепортирует -(association)-> Пространство <-(specialization)- Магазин <-(association)- Покупает пойло
+Волк --assignment--> Телепортирует --association--> Пространство <--specialization-- Магазин <--association-- Покупает пойло
 
-Волк -(assignment)-> Телепортирует <-(aggregation)- Ходит на работу -(triggering)-> Получает зарплату -(flow)-> Покупает пойло
+Волк --assignment--> Телепортирует <--aggregation-- Ходит на работу --triggering--> Получает зарплату --flow--> Покупает пойло
 
-Волк -(assignment)-> Получает зарплату -(access_w)-> Наличные <-(access_r)- Продаёт пойло -(triggering)-> Покупает пойло
+Волк --assignment--> Получает зарплату --access_w--> Наличные <--access_r-- Продаёт пойло --triggering--> Покупает пойло
 
-Волк -(assignment)-> Бухает -(access_r)-> Пойло <-(access_w)- Продаёт пойло -(triggering)-> Покупает пойло
+Волк --assignment--> Бухает --access_r--> Пойло <--access_w-- Продаёт пойло --triggering--> Покупает пойло
 
-Волк -(assignment)-> Ходит на работу -(triggering)-> Получает зарплату -(access_w)-> Наличные <-(access_r)- Покупает пойло
+Волк --assignment--> Ходит на работу --triggering--> Получает зарплату --access_w--> Наличные <--access_r-- Покупает пойло
 
-Волк -(assignment)-> Играет в шахматы -(aggregation)-> Проигрывает -(access_r)-> Наличные <-(access_r)- Покупает пойло
+Волк --assignment--> Играет в шахматы --aggregation--> Проигрывает --access_r--> Наличные <--access_r-- Покупает пойло
 
-Волк -(assignment)-> Играет в шахматы -(aggregation)-> Выигрывает -(access_w)-> Наличные <-(access_r)- Покупает пойло
+Волк --assignment--> Играет в шахматы --aggregation--> Выигрывает --access_w--> Наличные <--access_r-- Покупает пойло
 
-Волк -(assignment)-> Выигрывает -(access_w)-> Наличные <-(access_r)- Продаёт пойло -(association)-> Магазин <-(association)- Покупает пойло
+Волк --assignment--> Выигрывает --access_w--> Наличные <--access_r-- Продаёт пойло --association--> Магазин <--association-- Покупает пойло
 
-Волк -(assignment)-> Выигрывает -(access_w)-> Наличные <-(access_r)- Продаёт пойло -(access_w)-> Пойло <-(access_w)- Покупает пойло
+Волк --assignment--> Выигрывает --access_w--> Наличные <--access_r-- Продаёт пойло --access_w--> Пойло <--access_w-- Покупает пойло
 
-Волк -(assignment)-> Выигрывает <-(aggregation)- Играет в шахматы -(aggregation)-> Проигрывает -(access_r)-> Наличные <-(access_r)- Покупает пойло
+Волк --assignment--> Выигрывает <--aggregation-- Играет в шахматы --aggregation--> Проигрывает --access_r--> Наличные <--access_r-- Покупает пойло
 
-Волк -(assignment)-> Телепортирует -(association)-> Пространство <-(specialization)- Магазин <-(association)- Продаёт пойло -(triggering)-> Покупает пойло
+Волк --assignment--> Телепортирует --association--> Пространство <--specialization-- Магазин <--association-- Продаёт пойло --triggering--> Покупает пойло
 
-Волк -(assignment)-> Телепортирует <-(aggregation)- Ходит на работу -(triggering)-> Получает зарплату -(access_w)-> Наличные <-(access_r)- Покупает пойло
+Волк --assignment--> Телепортирует <--aggregation-- Ходит на работу --triggering--> Получает зарплату --access_w--> Наличные <--access_r-- Покупает пойло
 
-Волк -(assignment)-> Получает зарплату -(access_w)-> Наличные <-(access_r)- Продаёт пойло -(association)-> Магазин <-(association)- Покупает пойло
+Волк --assignment--> Получает зарплату --access_w--> Наличные <--access_r-- Продаёт пойло --association--> Магазин <--association-- Покупает пойло
 
-Волк -(assignment)-> Получает зарплату -(access_w)-> Наличные <-(access_r)- Продаёт пойло -(access_w)-> Пойло <-(access_w)- Покупает пойло
+Волк --assignment--> Получает зарплату --access_w--> Наличные <--access_r-- Продаёт пойло --access_w--> Пойло <--access_w-- Покупает пойло
 
-Волк -(assignment)-> Бухает -(access_r)-> Пойло <-(access_w)- Продаёт пойло -(access_r)-> Наличные <-(access_r)- Покупает пойло
+Волк --assignment--> Бухает --access_r--> Пойло <--access_w-- Продаёт пойло --access_r--> Наличные <--access_r-- Покупает пойло
 
-Волк -(assignment)-> Бухает -(access_r)-> Пойло <-(access_w)- Продаёт пойло -(association)-> Магазин <-(association)- Покупает пойло
+Волк --assignment--> Бухает --access_r--> Пойло <--access_w-- Продаёт пойло --association--> Магазин <--association-- Покупает пойло
 
-Волк -(assignment)-> Ходит на работу -(aggregation)-> Телепортирует -(association)-> Пространство <-(specialization)- Магазин <-(association)- Покупает пойло
+Волк --assignment--> Ходит на работу --aggregation--> Телепортирует --association--> Пространство <--specialization-- Магазин <--association-- Покупает пойло
 
-Волк -(assignment)-> Ходит на работу -(triggering)-> Получает зарплату -(access_w)-> Наличные <-(access_r)- Продаёт пойло -(triggering)-> Покупает пойло
+Волк --assignment--> Ходит на работу --triggering--> Получает зарплату --access_w--> Наличные <--access_r-- Продаёт пойло --triggering--> Покупает пойло
 
-Волк -(assignment)-> Играет в шахматы -(aggregation)-> Проигрывает -(access_r)-> Наличные <-(access_w)- Получает зарплату -(flow)-> Покупает пойло
+Волк --assignment--> Играет в шахматы --aggregation--> Проигрывает --access_r--> Наличные <--access_w-- Получает зарплату --flow--> Покупает пойло
 
-Волк -(assignment)-> Играет в шахматы -(aggregation)-> Проигрывает -(access_r)-> Наличные <-(access_r)- Продаёт пойло -(triggering)-> Покупает пойло
+Волк --assignment--> Играет в шахматы --aggregation--> Проигрывает --access_r--> Наличные <--access_r-- Продаёт пойло --triggering--> Покупает пойло
 
-Волк -(assignment)-> Играет в шахматы -(aggregation)-> Выигрывает -(access_w)-> Наличные <-(access_w)- Получает зарплату -(flow)-> Покупает пойло
+Волк --assignment--> Играет в шахматы --aggregation--> Выигрывает --access_w--> Наличные <--access_w-- Получает зарплату --flow--> Покупает пойло
 
-Волк -(assignment)-> Играет в шахматы -(aggregation)-> Выигрывает -(access_w)-> Наличные <-(access_r)- Продаёт пойло -(triggering)-> Покупает пойло
+Волк --assignment--> Играет в шахматы --aggregation--> Выигрывает --access_w--> Наличные <--access_r-- Продаёт пойло --triggering--> Покупает пойло
 
-Волк -(assignment)-> Играет в шахматы <-(assignment)- Дедушка -(assignment)-> Ходит в магазин -(association)-> Магазин <-(association)- Покупает пойло
+Волк --assignment--> Играет в шахматы <--assignment-- Дедушка --assignment--> Ходит в магазин --association--> Магазин <--association-- Покупает пойло
 
-Волк -(assignment)-> Играет в шахматы <-(assignment)- Дедушка -(assignment)-> Проигрывает -(access_r)-> Наличные <-(access_r)- Покупает пойло")
+Волк --assignment--> Играет в шахматы <--assignment-- Дедушка --assignment--> Проигрывает --access_r--> Наличные <--access_r-- Покупает пойло")
 
 (def ^:private EXP-ERR-MODEL
   "Unknown model_id: nope")

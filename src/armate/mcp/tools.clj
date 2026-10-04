@@ -69,24 +69,34 @@
     :else (throw (ex-info (str "Invalid rel-types: " rel-types) {:code :bad-rel-type}))))
 
 (defn- seg-str
-  "Render one path segment `[alias rel]` as `alias -(type)-> ` or `alias <-(type)- `,
-   following the traversal direction, using labels from @labels (an alias→label map, see
-   @armate.mcp.analytics/label-map)."
-  [labels [alias rel]]
-  (str (get labels alias)
-       (if (ana/path-segment-reversed? rel)
-         (str " <-(" (name (:type rel)) ")- ")
-         (str " -(" (name (:type rel)) ")-> "))))
+  "Render one path edge connecting @from-label to @to-label as canonical relationship text,
+   choosing forward (`A --type--> B`) or reversed (`A <--type-- B`) via
+   `ana/path-segment-reversed?`."
+  [from-label to-label rel]
+  (ana/rel-text from-label to-label (:type rel) (ana/path-segment-reversed? rel)))
 
 (defn path-str
   "Render a path (a vector of `[alias rel]` segments ending in the goal alias) as a
-   human-readable chain, using @labels (alias→label) and direction-aware arrows. A
-   `-(...)->` arrow means the edge is traversed along its intended direction; a `<-` marks
-   an edge traversed against its intended direction."
+   canonical relationship-text chain, using @labels (an alias→label map, see
+   @armate.mcp.analytics/label-map). Each edge connects its alias to the next node's alias
+   (the next segment's alias, or the goal for the last edge) and reads `A --type--> B`
+   forward or `A <--type-- B` when traversed against the relationship direction. The first
+   edge renders its from label; later edges omit it because the previous edge already
+   rendered that node, so segments join with exactly one space."
   [labels p]
   (if (seq p)
-    (str (s/join (map (fn [seg] (seg-str labels seg)) (butlast p)))
-         (get labels (last p)))
+    (let [edges (butlast p)
+          goal (last p)]
+      (if (seq edges)
+        (let [to-aliases (conj (mapv first (rest edges)) goal)]
+          (s/join ""
+                  (map-indexed
+                   (fn [i [alias rel]]
+                     (seg-str (if (zero? i) (get labels alias) "")
+                              (get labels (nth to-aliases i))
+                              rel))
+                   edges)))
+        (get labels goal)))
     ""))
 
 ;; ---------------------------------------------------------------------------
@@ -289,6 +299,7 @@
                   to-alias (:alias ta)
                   window (-> (ana/depth-aliases graph from-alias depth)
                              (into (ana/depth-aliases graph to-alias depth)))
+                  names (into {} (map (fn [a] [a (:name (ana/element-of graph a))])) window)
                   endpoint? (fn [alias] (or (= alias from-alias)
                                             (= alias to-alias)))
                   derived (->> (ana/derived-relations (reg/certain-graph registry model_id) window)
@@ -296,9 +307,7 @@
                                (filter (fn [[from to _]] (or (endpoint? from)
                                                              (endpoint? to))))
                                (map (fn [[from to rel]]
-                                      (let [fn' (:name (ana/element-of graph from))
-                                            tn (:name (ana/element-of graph to))]
-                                        (str fn' "(" (name (:type rel)) ") -> " tn))))
+                                      (ana/rel-text (get names from) (get names to) (:type rel))))
                                (distinct)
                                (vec))]
               (if (seq derived)
@@ -516,7 +525,7 @@
                  "to_name" {:type "string"}
                  "type" {:type "string" :description "Optional relation type, e.g. assignment"}}}
    {:name "derived_relations"
-    :description "List the relationships inferred between two elements (by names) by ArchiMate derivation rules (the global certain derivation) — i.e. implied relations the explicit model does not spell out. Scoped to a depth window around each of the two elements when depth is given (default 1). Returns one line per derived relation; 'No derived relations' when none."
+    :description "List the relationships inferred between two elements (by names) by ArchiMate derivation rules (the global certain derivation) — i.e. implied relations the explicit model does not spell out. Scoped to a depth window around each of the two elements when depth is given (default 1). Returns one line per derived relation in canonical relationship-text form `A --type--> B` (e.g. `Order --access_w--> Database`); 'No derived relations' when none."
     :required ["model_id" "from_name" "to_name"]
     :properties {"model_id" {:type "string"}
                  "from_name" {:type "string"}
@@ -531,7 +540,7 @@
                  "mode" {:type "string" :enum ["none" "certain" "certain+potential"]
                          :description "Derivation mode (default none). certain/certain+potential add inferred (derived) relationships per ArchiMate rules. Potential derivation is capped at 30 involved elements and denotes a possibility, not a certainty."}}}
    {:name "shortest_path"
-    :description "Shortest path between two elements (by name) over original relationships, optionally filtered by rel-type category. Undirected by default, so a chain like a->b->c<-d->e is found; pass directed=true to follow only relationship direction."
+    :description "Shortest path between two elements (by name) over original relationships, optionally filtered by rel-type category. Undirected by default, so a chain like a --type--> b --type--> c <--type-- d --type--> e is found; pass directed=true to follow only relationship direction. The path is rendered as a chain in canonical relationship-text form: a forward segment reads `A --type--> B` and a reversed segment (traversed against the relationship direction) reads `A <--type-- B`."
     :required ["model_id" "from_name" "to_name"]
     :properties {"model_id" {:type "string"}
                  "from_name" {:type "string"}
@@ -540,7 +549,7 @@
                  "rel_types" {:type "array" :items {:type "string"}
                               :description "Category/type filter, e.g. ['structural','dependency']"}}}
    {:name "all_paths"
-    :description "All simple paths between two elements over original relationships, limiting total length to 6 edges. Undirected by default, so a chain like a->b->c<-d->e is found; pass directed=true to follow only relationship direction. Paths differing only by a duplicate edge of the same type across the same node pair are collapsed."
+    :description "All simple paths between two elements over original relationships, limiting total length to 6 edges. Undirected by default, so a chain like a --type--> b --type--> c <--type-- d --type--> e is found; pass directed=true to follow only relationship direction. Each path is rendered in canonical relationship-text form: a forward segment reads `A --type--> B` and a reversed segment reads `A <--type-- B`. Paths differing only by a duplicate edge of the same type across the same node pair are collapsed."
     :required ["model_id" "from_name" "to_name"]
     :properties {"model_id" {:type "string"}
                  "from_name" {:type "string"}

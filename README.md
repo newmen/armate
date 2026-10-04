@@ -103,10 +103,10 @@ The server is a normal MCP stdio process; you generally do not run it by hand bu
 | `filter_by_layer` | List elements of a given layer, optionally within a view. |
 | `element_views` | Which view names place a given element (by name). |
 | `relation_views` | Which views place a relationship between two elements (by names); without type, one line per relation type with its view set. |
-| `derived_relations` | List relationships inferred between two elements (by names) by the global `certain` derivation — implied relations the explicit model does not spell out. |
+| `derived_relations` | List relationships inferred between two elements (by names) by the global `certain` derivation — implied relations the explicit model does not spell out. Each line is canonical relationship text `A --type--> B`. |
 | `related_elements` | Render the induced subgraph around an element (by name) up to a depth, as PlantUML. `mode` adds inferred relationships. |
-| `shortest_path` | Shortest path between two elements (by name) over original relationships, optionally filtered by rel-type category. Undirected by default; pass `directed=true` to follow relationship direction. |
-| `all_paths` | All simple paths between two elements over original relationships, limiting total length to 6 edges. Undirected by default; pass `directed=true` to follow direction. |
+| `shortest_path` | Shortest path between two elements (by name) over original relationships, optionally filtered by rel-type category. Undirected by default; pass `directed=true` to follow relationship direction. The chain uses canonical relationship text: `A --type--> B` forward, `A <--type-- B` for a reversed segment. |
+| `all_paths` | All simple paths between two elements over original relationships, limiting total length to 6 edges. Undirected by default; pass `directed=true` to follow direction. Each chain uses canonical relationship text: `A --type--> B` forward, `A <--type-- B` for a reversed segment. |
 | `get_stats` | Whole-model statistics. |
 
 Elements and relationships are addressed by human-readable `name`. A non-unique name returns an error listing the candidate `{alias, kind, layer}`; an unknown name returns an error listing the nearest available element names to help correct the call.

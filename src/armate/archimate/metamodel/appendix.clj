@@ -67,7 +67,39 @@
 (def outgoing-relationships
   (get-outgoing-relationships total-relationships))
 
+(def ^:private four-rels-graph
+  (delay (let [rel-or-con? (fn [v] (or (mt/relationship? v) (mt/connector? v)))
+               grs-mg (slv/rel-rules-to-mg mt/general-relationships rel-or-con?)
+               certain-mg (mch/derivate-relationships rtr/restricted?
+                                                      drs/certain-rules
+                                                      grs-mg)
+               potential-mg (mch/derivate-relationships rtr/restricted?
+                                                        drs/potential-rules
+                                                        grs-mg)
+               both-mg (mch/derivate-relationships rtr/restricted?
+                                                   drs/potential-rules
+                                                   certain-mg)]
+           {:original grs-mg
+            :certain certain-mg
+            :potential potential-mg
+            :both both-mg})))
+
+(defn check-rels-between
+  [a b]
+  [a b
+   (->> @four-rels-graph
+        (map (fn [[k mg]]
+               [k (->> (get-in mg [a b])
+                       (map :type)
+                       (into #{}))]))
+        (into {}))])
+
 (comment
+
+  (:application-service mt/general-relationships)
+
+  (check-rels-between :application-service :business-service)
+  (check-rels-between :application-process :business-process)
 
   (:motivation-driver incoming-relationships)
   (:business-actor incoming-relationships)

@@ -112,6 +112,17 @@
       (is (not= (get labels "ba13") (get labels "ba1")) "labels differ between ambiguous aliases")
       (is (s/includes? (get labels "ba13") "ba13")))))
 
+;; ---------------------------------------------------------------------------
+;; Relationship text builder
+;; ---------------------------------------------------------------------------
+
+(deftest rel-text-forward-and-reverse
+  (testing "rel-text renders canonical relationship text in both directions"
+    (is (= "A --access_w--> B" (ana/rel-text "A" "B" :access_w)))
+    (is (= "A <--flow-- B" (ana/rel-text "A" "B" :flow true)))
+    (is (= "A --serving--> B" (ana/rel-text "A" "B" :serving false))
+        "explicit forward flag renders forward")))
+
 (deftest stats-shape
   (testing "get_stats reports types/:elements/:relations/:lints"
     (let [st (ana/stats graph)]

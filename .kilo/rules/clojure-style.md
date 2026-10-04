@@ -2,7 +2,7 @@ In Clojure, prefer function composition using `->`, `->>` and `comp` or `partial
 
 Use built-in core functions (`map`, `filter`, `reduce`, comprehensions, set operations) and avoid nested loops where possible.
 
-If you see potentially inefficient usage of `concat` or `lazy-seq`, warn about it and suggest an alternative using transducers."
+If you see potentially inefficient usage of `concat` or `lazy-seq`, warn about it and suggest an alternative using transducers.
 
 Prefer idiomatic Clojure string functions from `clojure.string` over direct Java method calls on `String`.
 

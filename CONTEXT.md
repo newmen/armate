@@ -23,6 +23,10 @@ The one or more views a tool call selects for rendering, derivation, or statisti
 A directed relation between two elements in a model, with a type (structural, dependency, dynamic or other (specialization)). Addressed by its endpoints and optional type.
 _Avoid_: edge, link, relation-type confusion
 
+**Relationship text**:
+The canonical one-line textual rendering of a single relationship, used wherever a tool returns a relationship or a path as plain text (never for PlantUML). It reads `source --type--> target` along the relationship's intended direction, and mirrors to `source <--type-- target` when a path traverses the relationship against its intended direction. Endpoints are labelled by element name (disambiguated when names collide).
+_Avoid_: arrow, edge text, relation string (PlantUML rendering is not relationship text)
+
 **Derviation**:
 The process of adding relationships that follow from the ArchiMate `certain` and `potential` rules. Runtime-guarded for heavy `potential` computation.
 _Avoid_: deduction, inference

@@ -227,9 +227,25 @@
   (or (types rel-type)
       (types (rel-category rel-type))))
 
+(defn rel-text
+  "Render one relationship as canonical relationship text. @from-label and @to-label are the
+   endpoint labels (strings, already disambiguated by `label-map`); @rel-type is the
+   relationship type keyword, rendered as its bare name (e.g. `access_w`, no `Rel_` prefix);
+   @reversed? is false for forward rendering (default) and true when the relationship is
+   traversed against its intended direction.
+
+   Forward: `A --type--> B`; reverse: `A <--type-- B`. Pure and side-effect-free; the only
+   place the relationship-text arrow literals live."
+  ([from-label to-label rel-type]
+   (rel-text from-label to-label rel-type false))
+  ([from-label to-label rel-type reversed?]
+   (if reversed?
+     (str from-label " <--" (name rel-type) "-- " to-label)
+     (str from-label " --" (name rel-type) "--> " to-label))))
+
 (defn derived-relations
   "All derived relationships in a derivation context @graph (the global `certain`
-   derivation from @armate.mcp.registry/certain-graph), as `[from to rel]` triples. A
+   derivation from @armate.mcp.registry/certain-graph), as `[from to relw]` triples. A
    derived relation is one that carries a `:derivate` marker. Optionally restricts to
    relations whose endpoints are both within the alias set @aliases (used for a
    depth-limited window); nil @aliases means no restriction."
@@ -252,8 +268,9 @@
 (defn- path-adjacency
   "Adjacency map for path search over original (non-derived) relationships in @rels,
    optionally filtered by @types (see @rel-types?). When @directed is false (default),
-   each relationship is traversable in both directions, so a chain like a->b->c<-d->e is
-   navigable from a to e. Relationship direction never affects the rel-type filter. When a
+   each relationship is traversable in both directions, so a chain like
+   `a --type--> b --type--> c <--type-- d --type--> e` is navigable from a to e. Relationship
+   direction never affects the rel-type filter. When a
    relationship is stored in the reverse of its intended direction, the entry is marked
    with `::reversed` (see @reversed-key) so path rendering can display the correct arrow."
   [rels types directed]
